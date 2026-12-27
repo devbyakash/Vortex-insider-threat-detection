@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+/* Dark mode is switched by the sun/moon button, not by the computer's setting */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@font-face {
+  font-family: "Geist";
+  src: url("./assets/fonts/Geist.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #f6f6f6;
+  --panel-line: #e7e7e7;
+  --card: #ffffff;
+  --card-line: #e7e7e7;
+  --line: #ececec;
+  --ink: #555555;
+  --strong: #263244;
+  --muted: #666666;
+  --faint: #7c7c84;
+  --control: #ececec;
+  --control-line: #dcdcdc;
+  --field: #f3f3f3;
+  --hover: #f4f4f4;
+  --selected: #d9d9d9;
+  --knob: #ffffff;
+  --track: #eeeeee;
+  --column: #f2f4f8;
+
+  --red: #e03538;
+  --red-fill: #ff5557;
+  --red-soft: #fff0f0;
+  --amber: #a06a00;
+  --amber-fill: #d69b16;
+  --amber-soft: #fff7e3;
+  --green: #087a4b;
+  --green-fill: #00b87b;
+  --green-soft: #e9f8f1;
+  --blue: #3f60cc;
+  --blue-fill: #5b7ce8;
+  --blue-soft: #eef2fe;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151517;
+  --panel: #1b1b1e;
+  --panel-line: #2c2c31;
+  --card: #232327;
+  --card-line: #333339;
+  --line: #333339;
+  --ink: #e6e6ea;
+  --strong: #f1f1f4;
+  --muted: #b4b4bc;
+  --faint: #95959f;
+  --control: #2c2c31;
+  --control-line: #3b3b42;
+  --field: #2a2a2f;
+  --hover: #2a2a2f;
+  --selected: #4a4a52;
+  --knob: #4a4a52;
+  --track: #3a3a41;
+  --column: #2d2d33;
+
+  --red: #ff8082;
+  --red-soft: #452629;
+  --amber: #f0b94a;
+  --amber-soft: #40351d;
+  --green: #45d59b;
+  --green-soft: #1c3b2f;
+  --blue: #93abff;
+  --blue-soft: #2a3252;
+}
+
+@theme inline {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-panel-line: var(--panel-line);
+  --color-card: var(--card);
+  --color-card-line: var(--card-line);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-strong: var(--strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-control: var(--control);
+  --color-control-line: var(--control-line);
+  --color-field: var(--field);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-knob: var(--knob);
+  --color-track: var(--track);
+  --color-column: var(--column);
+  --color-danger: var(--red);
+  --color-danger-fill: var(--red-fill);
+  --color-danger-soft: var(--red-soft);
+  --color-warn: var(--amber);
+  --color-warn-fill: var(--amber-fill);
+  --color-warn-soft: var(--amber-soft);
+  --color-good: var(--green);
+  --color-good-fill: var(--green-fill);
+  --color-good-soft: var(--green-soft);
+  --color-info: var(--blue);
+  --color-info-fill: var(--blue-fill);
+  --color-info-soft: var(--blue-soft);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-fill);
+  outline-offset: 2px;
+}
+
+/* The icons are black line drawings, so dark mode turns them white */
+[data-theme="dark"] .icon-mono {
+  filter: invert(1);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 24px;
+}
+
+.card-md {
+  border-radius: 18px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #d9363a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 12px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #c22b2f;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--field);
+  border: 1px solid var(--card-line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 9px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--control);
+}
+
+.input-field {
+  background: var(--card);
+  border: 1px solid var(--control-line);
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* Boxes to type or choose in. The whole box shows that it is in use, not only the text inside */
+.field-box {
+  background: var(--card);
+  border: 1px solid var(--control-line);
+  border-radius: 9px;
+}
+
+.field-box input,
+.field-box input:focus-visible {
+  outline: none;
+}
+
+.field-box:focus-visible,
+.field-box:has(input:focus),
+.field-box[aria-expanded="true"],
+.input-field:focus {
+  outline: none;
+  border-color: var(--faint);
+  box-shadow: 0 0 0 1px var(--faint);
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.input-field::placeholder {
+  color: var(--faint);
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 56px;
+  padding: 2px 10px;
+  border-radius: 24px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.table td {
+  font-size: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table thead.tinted th {
+  background: var(--hover);
+}
+
+.table tbody tr.clickable {
+  cursor: pointer;
+}
+
+.table tbody tr.clickable:hover {
+  background: var(--hover);
+}
+
+/* Alerts tiles: white fading into the level's colour. border-box: the fade also covers the border,
+   otherwise it repeats there and leaves a coloured line on top */
+.tile {
+  border-radius: 25px;
+  border: 1px solid #00000014;
+  color: #2f2f2f;
+  background: linear-gradient(180deg, #ffffff -26%, var(--tile) 100%) border-box;
+}
+
+.tile-blue { --tile: #68c8ff; }
+.tile-red { --tile: #ff6868; }
+.tile-orange { --tile: #ffc868; }
+.tile-yellow { --tile: #e8ff68; }
+.tile-green { --tile: #8bff68; }
+
+[data-theme="dark"] .tile {
+  color: #ffffff;
+  border-color: var(--card-line);
+  background: linear-gradient(180deg, var(--card) -26%, color-mix(in srgb, var(--tile) 42%, var(--card)) 100%) border-box;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--selected) transparent;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
