@@ -82,7 +82,3 @@ Python, FastAPI, scikit-learn, SHAP, React, Tailwind CSS and Ollama
 - There is no login, so run it only on your own computer.
 - It reads saved data and does not collect live logs.
 - An alert is a reason to ask, not proof.
-
-## License
-
-[MIT](LICENSE)
